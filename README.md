@@ -35,7 +35,7 @@ ABERTA ──> EM_ANALISE ──> ACAO_CORRETIVA ──> ENCERRADA
 | ALTA | 7 dias | 5 |
 | CRITICA | 2 dias | 10 |
 
-Valores definidos em `src/domain/regras.js` — o grupo pode ajustar.
+Valores definidos em `src/domain/regras.js`.
 
 ## Endpoints
 | Método | Rota | Descrição |
