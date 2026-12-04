@@ -105,7 +105,3 @@ npm run test:coverage   # executa com relatório de cobertura
 ```
 Os testes usam um "relógio" controlado (`tests/helpers.js`) para simular a passagem dos dias e
 validar prazos vencidos sem depender da data real.
-
-## Equipe
-- Nome — papel
-- Nome — papel
