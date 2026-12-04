@@ -5,6 +5,10 @@ import { createRelatoriosService } from '../../src/services/relatorios.service.j
 import { createMemoryRepositories } from '../../src/repositories/memory/index.js';
 import { criarRelogio, ncValida } from '../helpers.js';
 
+/**
+ * Testes dos relatórios gerenciais. O cenário criado no beforeEach tem NCs de
+ * dois fornecedores (uma delas cancelada); o relógio é avançado para gerar atrasos.
+ */
 describe('RelatoriosService', () => {
   let ncService;
   let relatorios;

@@ -78,7 +78,7 @@ src/
 database/schema.sql  tabelas + função atômica de mudança de status
 tests/unit           testes das regras e services
 tests/integration    testes das rotas HTTP
-docs/                exemplos de requisição, modelo de ata e relatório de impeditivos
+docs/                exemplos de requisição (requisicoes.http)
 ```
 
 ## Como rodar

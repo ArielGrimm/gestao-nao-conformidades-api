@@ -5,10 +5,16 @@ import { createMemoryRepositories } from '../../src/repositories/memory/index.js
 import { AppError } from '../../src/utils/AppError.js';
 import { criarRelogio, ncValida } from '../helpers.js';
 
+/**
+ * Testes unitários do service principal: criação, edição (PUT e PATCH),
+ * fluxo de status, exclusão e filtros. Cada "it" descreve a regra testada.
+ */
 describe('NaoConformidadesService', () => {
   let service;
   let relogio;
 
+  // Antes de cada teste: banco em memória vazio e relógio em 01/11/2026,
+  // para um teste não interferir no outro e as datas serem previsíveis.
   beforeEach(() => {
     relogio = criarRelogio();
     service = createNaoConformidadesService({ ...createMemoryRepositories(), agora: relogio.agora });

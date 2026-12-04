@@ -5,7 +5,11 @@ import { createApp } from '../../src/app.js';
 import { createMemoryRepositories } from '../../src/repositories/memory/index.js';
 import { criarRelogio, ncValida } from '../helpers.js';
 
-// Testes de ponta a ponta das rotas HTTP, usando o repositório em memória.
+/**
+ * Testes de integração: chamam a API por HTTP (com o Supertest), como um cliente real,
+ * passando por rotas, controllers, services e repositório em memória.
+ * Verificam códigos HTTP (200, 201, 204, 400, 404, 409) e o formato das respostas.
+ */
 describe('API de Não Conformidades', () => {
   let app;
   let relogio;

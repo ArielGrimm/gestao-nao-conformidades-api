@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { calcularPrazo, diasDeAtraso, codigoNc } from '../../src/domain/regras.js';
 
+/** Testes das funções puras de domain/regras.js (não dependem de banco nem de HTTP). */
 describe('Regras de domínio', () => {
   it('calcula o prazo conforme a gravidade', () => {
     const abertura = '2026-11-01T12:00:00.000Z';

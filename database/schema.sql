@@ -74,6 +74,17 @@ begin
 end;
 $$;
 
--- Segurança: na aula o RLS foi desativado por ser ambiente acadêmico.
--- Se mantiver o RLS ATIVO (recomendado), use no .env a chave "service_role"
--- APENAS no servidor (nunca no front-end nem no GitHub).
+-- ---------------------------------------------------------------------------
+-- Segurança
+-- RLS ativo e sem políticas: as chaves públicas (anon/publishable) NÃO acessam
+-- nada. Só a chave secreta (secret / service_role), usada apenas pela API no
+-- servidor (arquivo .env), tem acesso. Nunca coloque essa chave no GitHub.
+-- ---------------------------------------------------------------------------
+alter table nao_conformidades enable row level security;
+alter table historico_status  enable row level security;
+
+grant select, insert, update, delete on table nao_conformidades, historico_status to service_role;
+grant usage, select on all sequences in schema public to service_role;
+
+revoke execute on function alterar_status_nc(bigint, varchar, varchar, varchar, varchar, varchar, timestamptz) from public, anon, authenticated;
+grant  execute on function alterar_status_nc(bigint, varchar, varchar, varchar, varchar, varchar, timestamptz) to service_role;

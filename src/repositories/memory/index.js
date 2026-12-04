@@ -4,17 +4,23 @@ import { codigoNc } from '../../domain/regras.js';
 /**
  * Repositório em memória (equivalente ao "vetor" das aulas / H2).
  * Usado nos testes e no desenvolvimento local. Os dados somem ao reiniciar.
- * Segue exatamente o mesmo contrato do repositório do Supabase.
+ *
+ * Segue exatamente o mesmo "contrato" (mesmos métodos, parâmetros e retornos)
+ * do repositório do Supabase. É isso que permite trocar um pelo outro sem
+ * alterar os services.
  */
 export function createMemoryRepositories() {
-  const ncs = new Map();
-  const historico = [];
-  let proximoId = 1;
+  const ncs = new Map(); // "tabela" de NCs: id -> objeto
+  const historico = []; // "tabela" de histórico de status
+  let proximoId = 1; // simula o id auto incremento do banco
   let proximoHistoricoId = 1;
 
+  // Devolve sempre uma cópia, para quem recebe não alterar o dado guardado por engano
+  // (no banco real isso acontece naturalmente, porque cada consulta traz um objeto novo).
   const copiar = (obj) => (obj ? { ...obj } : null);
 
   const naoConformidadesRepository = {
+    /** Lista com filtros opcionais; fornecedor é busca parcial sem diferenciar maiúsculas. Mais recentes primeiro. */
     async listar({ status, gravidade, fornecedor } = {}) {
       const termo = fornecedor?.toLowerCase();
       return [...ncs.values()]
@@ -25,10 +31,12 @@ export function createMemoryRepositories() {
         .sort((a, b) => b.id - a.id);
     },
 
+    /** Retorna a NC ou null se não existir. */
     async buscarPorId(id) {
       return copiar(ncs.get(id));
     },
 
+    /** Cria a NC; campos do tratamento (causa, ação, encerramento) começam vazios. */
     async criar(dados) {
       const id = proximoId++;
       const nc = {
@@ -44,6 +52,7 @@ export function createMemoryRepositories() {
       return copiar(nc);
     },
 
+    /** Substitui os campos recebidos, mantendo os demais. */
     async atualizar(id, dados) {
       const atual = ncs.get(id);
       if (!atual) return null;
@@ -52,6 +61,7 @@ export function createMemoryRepositories() {
       return copiar(atualizada);
     },
 
+    /** Remove a NC e o histórico dela (equivale ao "on delete cascade" do banco). */
     async remover(id) {
       ncs.delete(id);
       for (let i = historico.length - 1; i >= 0; i--) {
@@ -80,6 +90,7 @@ export function createMemoryRepositories() {
       return { naoConformidade: copiar(nc), historico: copiar(registro) };
     },
 
+    /** Histórico da NC em ordem cronológica. */
     async listarHistorico(id) {
       return historico
         .filter((h) => h.naoConformidadeId === id)
